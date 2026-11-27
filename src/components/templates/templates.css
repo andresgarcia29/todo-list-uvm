@@ -1,0 +1,13 @@
+.dashboard-layout {
+  display: grid;
+  grid-template-columns: var(--layout-sidebar-width) 1fr;
+  grid-template-rows: auto 1fr;
+  min-height: 100vh;
+}
+.dashboard-layout__header { grid-column: 1 / -1; }
+.dashboard-layout__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-10) var(--space-16);
+}
