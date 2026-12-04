@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import posthog from 'posthog-js';
 import AppHeader from './components/organisms/AppHeader.jsx';
 import Sidebar from './components/organisms/Sidebar.jsx';
 import TagPanel from './components/organisms/TagPanel.jsx';
@@ -15,8 +16,13 @@ export default function App() {
   const { tasks, addTask, updateTask, setStatus, deleteTask, removeTag } = useTasks();
   const { tags, addTag, deleteTag } = useTags();
   const [view, setView] = useState('home');
-  const [editingId, setEditingId] = useState(null);
-  const editingTask = tasks.find((task) => task.id === editingId);
+  const [editing, setEditing] = useState(null);
+  const editingTask = tasks.find((task) => task.id === editing?.id);
+
+  function navigate(next) {
+    if (next !== view) posthog.capture('view_changed', { view: next, previous_view: view });
+    setView(next);
+  }
 
   function handleDeleteTask(task) {
     if (window.confirm(`¿Eliminar la tarea “${task.title}”?`)) deleteTask(task.id);
@@ -32,12 +38,12 @@ export default function App() {
     tags,
     onUpdate: updateTask,
     onStatusChange: setStatus,
-    onEdit: setEditingId,
+    onEdit: (id) => setEditing({ id, fromCreation: false }),
     onDelete: handleDeleteTask,
   };
 
   const pages = {
-    home: <HomePage tasks={tasks} onCreate={(title) => setEditingId(addTask(title))} itemProps={itemProps} />,
+    home: <HomePage tasks={tasks} onCreate={(title) => setEditing({ id: addTask(title), fromCreation: true })} itemProps={itemProps} />,
     pending: <PendingPage tasks={tasks} itemProps={itemProps} />,
     history: <HistoryPage tasks={tasks} itemProps={itemProps} />,
     analytics: <AnalyticsPage tasks={tasks} tags={tags} />,
@@ -46,12 +52,25 @@ export default function App() {
 
   return (
     <DashboardLayout
-      header={<AppHeader view={view} onNavigate={setView} />}
-      sidebar={<Sidebar view={view} onNavigate={setView} />}
+      header={<AppHeader view={view} onNavigate={navigate} />}
+      sidebar={<Sidebar view={view} onNavigate={navigate} />}
     >
       {pages[view]}
       {editingTask && (
-        <TaskEditor key={editingTask.id} task={editingTask} tags={tags} onSave={updateTask} onClose={() => setEditingId(null)} />
+        <TaskEditor
+          key={editingTask.id}
+          task={editingTask}
+          tags={tags}
+          onSave={(id, changes) => updateTask(id, changes, { from_creation: editing.fromCreation })}
+          onClose={() => setEditing(null)}
+          onDismiss={(hadChanges) =>
+            posthog.capture('task_editor_dismissed', {
+              task_id: editingTask.id,
+              from_creation: editing.fromCreation,
+              had_changes: hadChanges,
+            })
+          }
+        />
       )}
     </DashboardLayout>
   );

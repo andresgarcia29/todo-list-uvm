@@ -6,8 +6,9 @@ import TextField from '../atoms/TextField.jsx';
 import PriorityPicker from '../molecules/PriorityPicker.jsx';
 import SubtaskList from '../molecules/SubtaskList.jsx';
 import TagPicker from '../molecules/TagPicker.jsx';
+import { applyChanges, taskEvents } from '../../domain/tasks.js';
 
-export default function TaskEditor({ task, tags, onSave, onClose }) {
+export default function TaskEditor({ task, tags, onSave, onClose, onDismiss }) {
   const dialogRef = useRef(null);
   const [draft, setDraft] = useState(task);
 
@@ -19,6 +20,11 @@ export default function TaskEditor({ task, tags, onSave, onClose }) {
     setDraft((current) => ({ ...current, [field]: value }));
   }
 
+  function dismiss() {
+    onDismiss(taskEvents(task, applyChanges(task, draft)).length > 0);
+    onClose();
+  }
+
   function handleSubmit(event) {
     event.preventDefault();
     if (!draft.title.trim()) return;
@@ -28,7 +34,7 @@ export default function TaskEditor({ task, tags, onSave, onClose }) {
   }
 
   return (
-    <dialog ref={dialogRef} className="task-editor" onClose={onClose} aria-label="Detalles de la tarea">
+    <dialog ref={dialogRef} className="task-editor" onClose={dismiss} aria-label="Detalles de la tarea">
       <form className="task-editor__form" onSubmit={handleSubmit}>
         <Text as="h2" variant="title-large">Detalles de la tarea</Text>
         <label className="field-label" htmlFor="task-title">Título</label>
@@ -41,7 +47,7 @@ export default function TaskEditor({ task, tags, onSave, onClose }) {
         <Text as="h3" variant="title-medium">Subtareas</Text>
         <SubtaskList subtasks={draft.subtasks} onChange={(subtasks) => change('subtasks', subtasks)} editable />
         <div className="task-editor__actions">
-          <Button variant="text" onClick={onClose}>Cancelar</Button>
+          <Button variant="text" onClick={dismiss}>Cancelar</Button>
           <Button type="submit">Guardar</Button>
         </div>
       </form>

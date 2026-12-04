@@ -1,3 +1,4 @@
+import posthog from 'posthog-js';
 import Checkbox from '../atoms/Checkbox.jsx';
 import Icon from '../atoms/Icon.jsx';
 import IconButton from '../atoms/IconButton.jsx';
@@ -17,8 +18,11 @@ export default function TaskItem({ task, tags, onUpdate, onStatusChange, onEdit,
     <article className={`task-item ${done ? 'task-item--done' : ''}`}>
       <Checkbox
         checked={done}
-        disabled={blocked}
-        onChange={() => onStatusChange(task.id, done ? 'todo' : 'done')}
+        aria-disabled={blocked}
+        onChange={() => {
+          if (blocked) posthog.capture('task_completion_blocked', { task_id: task.id });
+          else onStatusChange(task.id, done ? 'todo' : 'done');
+        }}
         aria-label={`Completar ${task.title}`}
       />
       <div className="task-item__body">

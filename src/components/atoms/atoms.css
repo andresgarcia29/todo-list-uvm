@@ -61,7 +61,8 @@
   border-width: 0 3px 3px 0;
   rotate: 45deg;
 }
-.checkbox:disabled { border-color: var(--color-disabled); cursor: not-allowed; }
+.checkbox:disabled,
+.checkbox[aria-disabled='true'] { border-color: var(--color-disabled); cursor: not-allowed; }
 
 .avatar {
   display: inline-grid;

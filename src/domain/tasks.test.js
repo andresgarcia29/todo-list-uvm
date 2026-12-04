@@ -8,6 +8,7 @@ import {
   normalizeTask,
   removeTagFromTask,
   setStatus,
+  taskEvents,
   toggleSubtask,
 } from './tasks.js';
 
@@ -72,4 +73,39 @@ test('counts completions for the last seven local days', () => {
     new Date(2026, 11, 3, 12),
   );
   assert.deepEqual(days.map((day) => day.count), [1, 0, 0, 0, 0, 0, 1]);
+});
+
+const eventNames = (before, after) => taskEvents(before, after).map(([name]) => name);
+
+test('derives one analytics event per thing that happened to a task', () => {
+  const edited = applyChanges(task, { description: 'Detail', subtasks: [pending] });
+  const ticked = applyChanges(edited, { subtasks: toggleSubtask(edited.subtasks, 'a') });
+
+  assert.deepEqual(eventNames(null, task), ['task_created']);
+  assert.deepEqual(eventNames(task, edited), ['task_edited', 'description_added', 'subtask_added']);
+  assert.deepEqual(eventNames(edited, ticked), ['subtask_completed']);
+  assert.deepEqual(eventNames(ticked, setStatus(ticked, 'done')), ['task_completed']);
+  assert.deepEqual(eventNames(task, null), ['task_deleted']);
+});
+
+test('sends no event when nothing relevant changed', () => {
+  const tagged = { ...task, tagIds: ['x', 'y'], subtasks: [pending] };
+  assert.deepEqual(eventNames(tagged, applyChanges(tagged, { tagIds: ['y', 'x'], title: ' Task ' })), []);
+  assert.deepEqual(eventNames(tagged, setStatus(tagged, 'done')), []);
+});
+
+test('never puts user text in analytics properties', () => {
+  const written = applyChanges(task, {
+    title: 'SECRET',
+    description: 'SECRET',
+    subtasks: [{ id: 's', title: 'SECRET', done: true }],
+  });
+  const sent = [taskEvents(task, written), taskEvents(null, written), taskEvents(written, null)];
+  assert.equal(JSON.stringify(sent).includes('SECRET'), false);
+});
+
+test('reports reopened tasks and unchecked subtasks', () => {
+  const done = { ...task, status: 'done', subtasks: [{ ...pending, done: true }] };
+  const unchecked = applyChanges(done, { subtasks: toggleSubtask(done.subtasks, 'a') });
+  assert.deepEqual(eventNames(done, unchecked), ['subtask_uncompleted', 'task_reopened']);
 });

@@ -59,6 +59,47 @@ export function removeTagFromTask(task, tagId) {
   return { ...task, tagIds: task.tagIds.filter((id) => id !== tagId) };
 }
 
+// A null `before` is a creation and a null `after` is a deletion.
+// Properties are sent to analytics: ids, counts and enums only, never user text.
+export function taskEvents(before, after, now = new Date()) {
+  const task = after ?? before;
+  const properties = {
+    task_id: task.id,
+    status: task.status,
+    priority: task.priority,
+    has_description: task.description.trim() !== '',
+    subtask_count: task.subtasks.length,
+    tag_count: task.tagIds.length,
+    age_hours: Math.round((now - new Date(task.createdAt)) / 360_000) / 10,
+  };
+  if (!before) return [['task_created', properties]];
+  if (!after) return [['task_deleted', properties]];
+
+  const previous = new Map(before.subtasks.map((subtask) => [subtask.id, subtask]));
+  const added = after.subtasks.filter((subtask) => !previous.has(subtask.id));
+  const completed = after.subtasks.filter((subtask) => subtask.done && !previous.get(subtask.id)?.done);
+  const uncompleted = after.subtasks.filter((subtask) => !subtask.done && previous.get(subtask.id)?.done);
+  const removedCount = previous.size + added.length - after.subtasks.length;
+
+  const changedFields = [
+    before.title !== after.title && 'title',
+    before.description.trim() !== after.description.trim() && 'description',
+    before.priority !== after.priority && 'priority',
+    String(before.tagIds.toSorted()) !== String(after.tagIds.toSorted()) && 'tags',
+    added.length + removedCount > 0 && 'subtasks',
+  ].filter(Boolean);
+
+  return [
+    changedFields.length > 0 && ['task_edited', { ...properties, changed_fields: changedFields }],
+    !before.description.trim() && after.description.trim() && ['description_added', properties],
+    ...added.map(({ id }) => ['subtask_added', { ...properties, subtask_id: id }]),
+    ...completed.map(({ id }) => ['subtask_completed', { ...properties, subtask_id: id }]),
+    ...uncompleted.map(({ id }) => ['subtask_uncompleted', { ...properties, subtask_id: id }]),
+    before.status !== 'done' && after.status === 'done' && ['task_completed', properties],
+    before.status === 'done' && after.status !== 'done' && ['task_reopened', properties],
+  ].filter(Boolean);
+}
+
 export function isValidTagName(tags, name) {
   const normalized = name.trim().toLowerCase();
   return normalized !== '' && !tags.some((tag) => tag.name.toLowerCase() === normalized);
