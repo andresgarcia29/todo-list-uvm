@@ -19,14 +19,14 @@
   font-weight: 500;
   overflow-wrap: anywhere;
 }
-.task-item__date {
+.task-item__meta {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
   color: var(--color-on-surface-variant);
   font: var(--font-body-small);
 }
-.task-item__date .icon { font-size: 14px; }
+.task-item__meta .icon { font-size: 14px; }
 
 .task-composer {
   display: flex;
@@ -93,3 +93,39 @@
   font: var(--font-body-large);
   font-weight: 500;
 }
+
+.task-item__description {
+  color: var(--color-on-surface-variant);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.task-item__tags,
+.tag-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.subtask-list,
+.subtask-list__items,
+.tag-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.subtask-list__items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.subtask-list__item,
+.subtask-list__label,
+.tag-picker__option,
+.subtask-list__add,
+.tag-form__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.subtask-list__label { flex: 1; overflow-wrap: anywhere; }
+.subtask-list__title--done { text-decoration: line-through; }

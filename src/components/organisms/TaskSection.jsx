@@ -3,7 +3,7 @@ import Icon from '../atoms/Icon.jsx';
 import Text from '../atoms/Text.jsx';
 import TaskItem from '../molecules/TaskItem.jsx';
 
-export default function TaskSection({ icon, iconTone = 'accent', title, tasks, emptyText }) {
+export default function TaskSection({ icon, iconTone = 'accent', title, tasks, emptyText, ...itemProps }) {
   return (
     <section className="task-section">
       <header className="task-section__header">
@@ -15,7 +15,7 @@ export default function TaskSection({ icon, iconTone = 'accent', title, tasks, e
         <ul className="task-section__list">
           {tasks.map((task) => (
             <li key={task.id}>
-              <TaskItem task={task} />
+              <TaskItem task={task} {...itemProps} />
             </li>
           ))}
         </ul>

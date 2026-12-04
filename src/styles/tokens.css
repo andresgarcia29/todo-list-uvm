@@ -11,6 +11,10 @@
   --color-on-primary: #ffffff;
   --color-error: #b3261e;
   --color-error-container: #f9dedc;
+  --color-success: #1e6b35;
+  --color-success-container: #dcf2e1;
+  --color-warning: #7a4f00;
+  --color-warning-container: #ffedc2;
   --color-border: #e8e2f0;
   --color-disabled: #c9c5d0;
 

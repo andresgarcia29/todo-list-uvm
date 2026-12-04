@@ -48,6 +48,7 @@
   background: transparent;
 }
 .checkbox:checked { background: var(--color-primary-500); }
+.checkbox:disabled { border-color: var(--color-disabled); }
 
 .avatar {
   display: inline-grid;
@@ -69,7 +70,6 @@
   font: var(--font-label-large);
   white-space: nowrap;
 }
-.tag--urgent { background: var(--color-error-container); color: var(--color-error); }
 
 .badge {
   min-width: 24px;
@@ -105,3 +105,19 @@
   color: var(--color-on-surface);
   font: var(--font-body-large);
 }
+
+.tag--low { background: var(--color-success-container); color: var(--color-success); }
+.tag--medium { background: var(--color-warning-container); color: var(--color-warning); }
+.tag--high { background: var(--color-error-container); color: var(--color-error); }
+
+.text-area,
+.select {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-primary-300);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-on-surface);
+  font: var(--font-body-large);
+}
+.text-area { resize: vertical; }

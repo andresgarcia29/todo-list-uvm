@@ -74,3 +74,27 @@
   padding: var(--space-4) 0;
   color: var(--color-on-surface-variant);
 }
+
+.tag-panel__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.task-editor {
+  width: min(560px, 90vw);
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+.task-editor__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.task-editor__form > .text-field { flex: none; }
+.task-editor__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}

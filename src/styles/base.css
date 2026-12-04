@@ -32,3 +32,9 @@ input {
 .text-body-large { font: var(--font-body-large); }
 .text-label-large { font: var(--font-label-large); }
 .text-body-small { font: var(--font-body-small); }
+
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
