@@ -15,11 +15,11 @@ export default function HomePage({ tasks, onCreate, itemProps }) {
         subtitle={`Tienes ${pendingTasks.length} ${pendingTasks.length === 1 ? 'tarea pendiente' : 'tareas pendientes'}`}
       />
       <TaskComposer onCreate={onCreate} />
-      <TaskSection icon="checklist" title="Mis tareas" tasks={myTasks} emptyText="No tienes tareas por hacer aquí." {...itemProps} />
-      <div className="page-columns">
-        <TaskSection icon="priority_high" iconTone="error" title="Tareas urgentes" tasks={urgentTasks} emptyText="Sin tareas urgentes" {...itemProps} />
-        <TaskSection icon="done_all" title="Terminadas" tasks={doneTasks} emptyText="Sin tareas terminadas" {...itemProps} />
-      </div>
+      {urgentTasks.length > 0 && (
+        <TaskSection icon="priority_high" iconTone="error" title="Tareas urgentes" tasks={urgentTasks} {...itemProps} />
+      )}
+      <TaskSection icon="checklist" title="Mis tareas" tasks={myTasks} emptyText="No hay más tareas por hacer. Crea una arriba." {...itemProps} />
+      <TaskSection icon="done_all" title="Terminadas" tasks={doneTasks} emptyText="Marca la casilla de una tarea para terminarla." {...itemProps} />
     </>
   );
 }

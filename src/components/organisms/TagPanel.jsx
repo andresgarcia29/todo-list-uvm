@@ -17,7 +17,7 @@ export default function TagPanel({ tags, onCreate, onDelete }) {
           {tags.map((tag) => (
             <li key={tag.id} className="tag-panel__item">
               <Tag>{tag.name}</Tag>
-              <IconButton icon="delete" label={`Eliminar ${tag.name}`} onClick={() => onDelete(tag)} />
+              <IconButton icon="delete" label={`Eliminar ${tag.name}`} danger onClick={() => onDelete(tag)} />
             </li>
           ))}
         </ul>

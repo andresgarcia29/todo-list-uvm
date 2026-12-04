@@ -26,8 +26,9 @@
 .icon-button {
   display: inline-grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  flex-shrink: 0;
+  width: var(--control-height);
+  height: var(--control-height);
   border: 0;
   border-radius: var(--radius-full);
   background: transparent;
@@ -39,6 +40,9 @@
 
 .checkbox {
   appearance: none;
+  display: inline-grid;
+  place-content: center;
+  cursor: pointer;
   flex-shrink: 0;
   width: 24px;
   height: 24px;
@@ -48,7 +52,16 @@
   background: transparent;
 }
 .checkbox:checked { background: var(--color-primary-500); }
-.checkbox:disabled { border-color: var(--color-disabled); }
+.checkbox:checked::after {
+  content: '';
+  width: 6px;
+  height: 12px;
+  margin-top: -3px;
+  border: solid var(--color-on-primary);
+  border-width: 0 3px 3px 0;
+  rotate: 45deg;
+}
+.checkbox:disabled { border-color: var(--color-disabled); cursor: not-allowed; }
 
 .avatar {
   display: inline-grid;
@@ -110,8 +123,7 @@
 .tag--medium { background: var(--color-warning-container); color: var(--color-warning); }
 .tag--high { background: var(--color-error-container); color: var(--color-error); }
 
-.text-area,
-.select {
+.text-area {
   width: 100%;
   padding: var(--space-3) var(--space-4);
   border: 1px solid var(--color-primary-300);
@@ -121,3 +133,7 @@
   font: var(--font-body-large);
 }
 .text-area { resize: vertical; }
+
+.button:hover:not(:disabled) { filter: brightness(1.1); }
+.icon-button--danger:hover:not(:disabled) { background: var(--color-error-container); color: var(--color-error); }
+.field-label { font: var(--font-label-large); }

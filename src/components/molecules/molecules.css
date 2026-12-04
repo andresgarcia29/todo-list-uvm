@@ -1,6 +1,6 @@
 .task-item {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--space-4);
   padding: var(--space-4) var(--space-5);
   border: 1px solid var(--color-border);
@@ -11,7 +11,7 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--space-2);
   min-width: 0;
 }
 .task-item__title {
@@ -30,10 +30,11 @@
 
 .task-composer {
   display: flex;
-  gap: var(--space-4);
-  padding: var(--space-6);
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding: var(--space-4);
   border-radius: var(--radius-lg);
-  background: var(--color-primary-50);
+  background: var(--color-surface-container);
 }
 .task-composer .text-field,
 .task-composer .button { height: var(--control-height-lg); }
@@ -171,4 +172,50 @@
 .bar-row__value {
   font-variant-numeric: tabular-nums;
   text-align: right;
+}
+
+.task-item:hover { border-color: var(--color-primary-300); }
+.task-item > .checkbox { margin-top: var(--space-1); }
+.task-item__actions { display: flex; }
+.task-item--done .task-item__title {
+  color: var(--color-on-surface-variant);
+  text-decoration: line-through;
+}
+.task-composer .text-field { min-width: min(100%, 16rem); }
+.task-composer__hint {
+  flex-basis: 100%;
+  color: var(--color-on-surface-variant);
+  font: var(--font-body-small);
+}
+.sidebar-item:hover:not(.sidebar-item--active) { background: var(--color-primary-50); }
+.nav-tab:hover { color: var(--color-primary-700); }
+.nav-tab { white-space: nowrap; }
+.subtask-list__label,
+.tag-picker__option {
+  min-height: var(--control-height);
+  cursor: pointer;
+}
+.priority-picker {
+  display: flex;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.priority-picker legend { padding: 0 0 var(--space-2); }
+.priority-picker__option {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--control-height);
+  border: 1px solid var(--color-primary-300);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+.priority-picker__option:has(:checked) {
+  border-color: var(--color-primary-700);
+  background: var(--color-primary-50);
+  font-weight: 700;
 }

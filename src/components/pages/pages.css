@@ -1,7 +1,7 @@
 .page-columns {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-8);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: var(--space-6);
   align-items: start;
 }
 .analytics-page__stats {

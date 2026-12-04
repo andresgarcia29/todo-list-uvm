@@ -23,6 +23,7 @@ export default function TaskComposer({ onCreate }) {
         onChange={(event) => setTitle(event.target.value)}
       />
       <Button type="submit" icon="add">Crear</Button>
+      <span className="task-composer__hint">Escribe el título y pulsa Enter. Después podrás elegir prioridad, tags y subtareas.</span>
     </form>
   );
 }

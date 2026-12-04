@@ -8,6 +8,7 @@ import './components/molecules/molecules.css';
 import './components/organisms/organisms.css';
 import './components/templates/templates.css';
 import './components/pages/pages.css';
+import './styles/effects.css';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

@@ -14,7 +14,7 @@ export default function TaskItem({ task, tags, onUpdate, onStatusChange, onEdit,
   const completedCount = task.subtasks.filter((subtask) => subtask.done).length;
 
   return (
-    <article className="task-item">
+    <article className={`task-item ${done ? 'task-item--done' : ''}`}>
       <Checkbox
         checked={done}
         disabled={blocked}
@@ -30,7 +30,7 @@ export default function TaskItem({ task, tags, onUpdate, onStatusChange, onEdit,
           {task.subtasks.length > 0 && ` · Subtareas ${completedCount}/${task.subtasks.length}`}
         </span>
         <div className="task-item__tags">
-          <Tag tone={task.priority}>{PRIORITY_LABELS[task.priority]}</Tag>
+          <Tag tone={task.priority}>Prioridad {PRIORITY_LABELS[task.priority].toLowerCase()}</Tag>
           {tags.filter((tag) => task.tagIds.includes(tag.id)).map((tag) => (
             <Tag key={tag.id}>{tag.name}</Tag>
           ))}
@@ -40,8 +40,10 @@ export default function TaskItem({ task, tags, onUpdate, onStatusChange, onEdit,
         )}
         {blocked && <span className="task-item__meta">Completa todas las subtareas para terminarla.</span>}
       </div>
-      <IconButton icon="edit" label="Editar" onClick={() => onEdit(task.id)} />
-      <IconButton icon="delete" label="Eliminar" onClick={() => onDelete(task)} />
+      <div className="task-item__actions">
+        <IconButton icon="edit" label={`Editar ${task.title}`} onClick={() => onEdit(task.id)} />
+        <IconButton icon="delete" label={`Eliminar ${task.title}`} danger onClick={() => onDelete(task)} />
+      </div>
     </article>
   );
 }

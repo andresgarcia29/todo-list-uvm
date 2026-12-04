@@ -1,0 +1,45 @@
+@media (prefers-reduced-motion: no-preference) {
+  :root { --ease-out: cubic-bezier(0.16, 1, 0.3, 1); }
+
+  .button,
+  .icon-button,
+  .sidebar-item,
+  .nav-tab,
+  .checkbox {
+    transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out),
+      filter 150ms var(--ease-out), scale 150ms var(--ease-out);
+  }
+  .button:active:not(:disabled),
+  .icon-button:active:not(:disabled),
+  .checkbox:active:not(:disabled) { scale: 0.94; }
+
+  .checkbox:checked::after { animation: check-in 200ms var(--ease-out); }
+
+  .task-item {
+    transition: opacity 220ms var(--ease-out), translate 220ms var(--ease-out),
+      border-color 150ms var(--ease-out), box-shadow 150ms var(--ease-out);
+    @starting-style {
+      opacity: 0;
+      translate: 0 8px;
+    }
+  }
+
+  .bar-row__bar {
+    transition: width 250ms var(--ease-out);
+    @starting-style { width: 0 !important; }
+  }
+
+  .task-editor[open] {
+    transition: opacity 200ms var(--ease-out), translate 200ms var(--ease-out);
+    @starting-style {
+      opacity: 0;
+      translate: 0 12px;
+    }
+  }
+}
+
+.task-item:hover { box-shadow: 0 4px 12px rgb(20 10 50 / 0.1); }
+
+@keyframes check-in {
+  from { opacity: 0; scale: 0.4; }
+}

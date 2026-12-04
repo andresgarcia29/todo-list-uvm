@@ -1,6 +1,6 @@
 .dashboard-layout {
   display: grid;
-  grid-template-columns: var(--layout-sidebar-width) 1fr;
+  grid-template-columns: var(--layout-sidebar-width) minmax(0, 1fr);
   grid-template-rows: auto 1fr;
   min-height: 100vh;
 }
@@ -9,5 +9,15 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-8);
-  padding: var(--space-10) var(--space-16);
+  width: 100%;
+  max-width: calc(var(--layout-content-width) + 2 * var(--space-8));
+  margin-inline: auto;
+  padding: var(--space-8) var(--space-8) var(--space-16);
+}
+@media (max-width: 800px) {
+  .dashboard-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+  }
+  .dashboard-layout__main { padding: var(--space-5) var(--space-4) var(--space-10); }
 }

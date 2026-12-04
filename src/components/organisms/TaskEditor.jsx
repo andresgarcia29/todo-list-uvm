@@ -1,15 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import Button from '../atoms/Button.jsx';
-import Select from '../atoms/Select.jsx';
 import Text from '../atoms/Text.jsx';
 import TextArea from '../atoms/TextArea.jsx';
 import TextField from '../atoms/TextField.jsx';
-import { PRIORITY_LABELS } from '../atoms/priorityLabels.js';
+import PriorityPicker from '../molecules/PriorityPicker.jsx';
 import SubtaskList from '../molecules/SubtaskList.jsx';
 import TagPicker from '../molecules/TagPicker.jsx';
-import { PRIORITIES } from '../../domain/tasks.js';
-
-const priorityOptions = PRIORITIES.map((value) => ({ value, label: PRIORITY_LABELS[value] }));
 
 export default function TaskEditor({ task, tags, onSave, onClose }) {
   const dialogRef = useRef(null);
@@ -32,23 +28,14 @@ export default function TaskEditor({ task, tags, onSave, onClose }) {
   }
 
   return (
-    <dialog ref={dialogRef} className="task-editor" onClose={onClose} aria-label="Editar tarea">
+    <dialog ref={dialogRef} className="task-editor" onClose={onClose} aria-label="Detalles de la tarea">
       <form className="task-editor__form" onSubmit={handleSubmit}>
-        <Text as="h2" variant="title-large">Editar tarea</Text>
-        <TextField aria-label="Título" required value={draft.title} onChange={(event) => change('title', event.target.value)} />
-        <TextArea
-          aria-label="Descripción"
-          placeholder="Descripción…"
-          value={draft.description}
-          onChange={(event) => change('description', event.target.value)}
-        />
-        <Text as="h3" variant="title-medium">Prioridad</Text>
-        <Select
-          aria-label="Prioridad"
-          options={priorityOptions}
-          value={draft.priority}
-          onChange={(event) => change('priority', event.target.value)}
-        />
+        <Text as="h2" variant="title-large">Detalles de la tarea</Text>
+        <label className="field-label" htmlFor="task-title">Título</label>
+        <TextField id="task-title" required value={draft.title} onChange={(event) => change('title', event.target.value)} />
+        <label className="field-label" htmlFor="task-description">Descripción (opcional)</label>
+        <TextArea id="task-description" value={draft.description} onChange={(event) => change('description', event.target.value)} />
+        <PriorityPicker value={draft.priority} onChange={(priority) => change('priority', priority)} />
         <Text as="h3" variant="title-medium">Tags</Text>
         <TagPicker tags={tags} selectedIds={draft.tagIds} onChange={(tagIds) => change('tagIds', tagIds)} />
         <Text as="h3" variant="title-medium">Subtareas</Text>

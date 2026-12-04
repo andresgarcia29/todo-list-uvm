@@ -38,3 +38,15 @@ select {
   font: inherit;
   color: inherit;
 }
+
+h1, h2, h3 { text-wrap: balance; }
+::selection { background: var(--color-primary-100); }
+input, textarea { caret-color: var(--color-primary-700); }
+::placeholder { color: var(--color-on-surface-variant); opacity: 1; }
+:focus-visible {
+  outline: 3px solid var(--color-primary-500);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  button, .task-item { transition: background-color 150ms ease-out, border-color 150ms ease-out; }
+}

@@ -1,6 +1,7 @@
 import Icon from '../atoms/Icon.jsx';
 import Text from '../atoms/Text.jsx';
 import NavTab from '../molecules/NavTab.jsx';
+import ThemeToggle from '../molecules/ThemeToggle.jsx';
 
 const appTitle = import.meta.env.VITE_APP_TITLE;
 
@@ -24,6 +25,9 @@ export default function AppHeader({ view, onNavigate }) {
           <NavTab key={tab.view} active={view === tab.view} onClick={() => onNavigate(tab.view)}>{tab.label}</NavTab>
         ))}
       </nav>
+      <div className="app-header__actions">
+        <ThemeToggle />
+      </div>
     </header>
   );
 }
