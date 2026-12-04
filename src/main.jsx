@@ -21,7 +21,13 @@ if (VITE_POSTHOG_KEY) {
     // element text even with autocapture off, and the project settings can enable it.
     autocapture: false,
     capture_dead_clicks: false,
-    disable_session_recording: true,
+    session_recording: {
+      maskAllInputs: true,
+      maskTextSelector: '*',
+      // Task titles also appear in these attributes.
+      maskAttributeFn: (name, value) => (name === 'aria-label' || name === 'title' ? '***' : value),
+    },
+    enable_recording_console_log: false,
     capture_exceptions: true,
   });
   posthog.register({ app_version: import.meta.env.VITE_APP_VERSION });
