@@ -1,12 +1,11 @@
-.home-page__greeting {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-.home-page__subtitle { color: var(--color-on-surface-variant); }
-.home-page__columns {
+.page-columns {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--space-8);
   align-items: start;
+}
+.analytics-page__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--space-4);
 }

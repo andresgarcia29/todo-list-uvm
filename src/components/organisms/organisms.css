@@ -47,7 +47,8 @@
 }
 .sidebar__footer .button { height: var(--control-height-lg); }
 
-.task-section {
+.task-section,
+.bar-chart {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
@@ -62,7 +63,9 @@
   gap: var(--space-3);
 }
 .task-section__title { flex: 1; }
-.task-section__list {
+.task-section__title::first-letter { text-transform: uppercase; }
+.task-section__list,
+.bar-chart__rows {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
@@ -70,7 +73,8 @@
   padding: 0;
   list-style: none;
 }
-.task-section__empty {
+.task-section__empty,
+.bar-chart__note {
   padding: var(--space-4) 0;
   color: var(--color-on-surface-variant);
 }

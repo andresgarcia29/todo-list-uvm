@@ -5,7 +5,7 @@ export function canComplete(task) {
 }
 
 function reopenIfIncomplete(task) {
-  return task.status === 'done' && !canComplete(task) ? { ...task, status: 'todo' } : task;
+  return task.status === 'done' && !canComplete(task) ? { ...task, status: 'todo', completedAt: null } : task;
 }
 
 export function normalizeTask({ done, urgent, tag, ...task }) {
@@ -16,6 +16,7 @@ export function normalizeTask({ done, urgent, tag, ...task }) {
     status: task.status ?? (done ? 'done' : 'todo'),
     tagIds: task.tagIds ?? [],
     subtasks: task.subtasks ?? [],
+    completedAt: task.completedAt ?? null,
   });
 }
 
@@ -25,8 +26,29 @@ export function applyChanges(task, changes) {
   return reopenIfIncomplete(next);
 }
 
-export function setStatus(task, status) {
-  return status === 'done' && !canComplete(task) ? task : { ...task, status };
+export function setStatus(task, status, now = new Date()) {
+  if (task.status === status || (status === 'done' && !canComplete(task))) return task;
+  return { ...task, status, completedAt: status === 'done' ? now.toISOString() : null };
+}
+
+function localDayKey(date) {
+  return new Date(date).toDateString();
+}
+
+export function groupByCompletionDay(tasks) {
+  const done = tasks
+    .filter((task) => task.status === 'done')
+    .sort((a, b) => (b.completedAt ?? '').localeCompare(a.completedAt ?? ''));
+  return Map.groupBy(done, (task) => (task.completedAt ? localDayKey(task.completedAt) : null));
+}
+
+export function completionsPerDay(tasks, today = new Date(), days = 7) {
+  return Array.from({ length: days }, (_, index) => {
+    const date = new Date(today.getFullYear(), today.getMonth(), today.getDate() - days + 1 + index);
+    const key = localDayKey(date);
+    const count = tasks.filter((task) => task.completedAt && localDayKey(task.completedAt) === key).length;
+    return { date, count };
+  });
 }
 
 export function toggleSubtask(subtasks, id) {

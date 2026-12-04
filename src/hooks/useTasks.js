@@ -11,6 +11,7 @@ export default function useTasks() {
   function addTask(title) {
     const task = rules.normalizeTask({ id: crypto.randomUUID(), title, createdAt: new Date().toISOString() });
     setTasks((current) => [task, ...current]);
+    return task.id;
   }
 
   return {

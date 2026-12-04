@@ -1,12 +1,16 @@
 import Icon from '../atoms/Icon.jsx';
 import Text from '../atoms/Text.jsx';
 import NavTab from '../molecules/NavTab.jsx';
-import UserMenu from '../molecules/UserMenu.jsx';
 
 const appTitle = import.meta.env.VITE_APP_TITLE;
-const userName = import.meta.env.VITE_USER_NAME;
 
-export default function AppHeader() {
+const TABS = [
+  { view: 'home', label: 'Inicio' },
+  { view: 'pending', label: 'Tareas pendientes' },
+  { view: 'history', label: 'Historial' },
+];
+
+export default function AppHeader({ view, onNavigate }) {
   return (
     <header className="app-header">
       <div className="app-header__brand">
@@ -16,11 +20,10 @@ export default function AppHeader() {
         <Text as="span" variant="title-large">{appTitle}</Text>
       </div>
       <nav className="app-header__nav">
-        <NavTab active>Inicio</NavTab>
-        <NavTab disabled>Tareas pendientes</NavTab>
-        <NavTab disabled>Historial</NavTab>
+        {TABS.map((tab) => (
+          <NavTab key={tab.view} active={view === tab.view} onClick={() => onNavigate(tab.view)}>{tab.label}</NavTab>
+        ))}
       </nav>
-      <UserMenu name={userName} />
     </header>
   );
 }
